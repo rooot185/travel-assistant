@@ -181,12 +181,12 @@
     </a-form-item>
 
     <a-form-item
-      label="额外要求"
+      label="额外要求 (可选)"
       name="additionalRequirements"
     >
       <a-textarea
         v-model:value="formState.additionalRequirements"
-        placeholder="请输入您的特殊需求，例如：需要无障碍设施、有儿童同行、饮食禁忌等"
+        placeholder="请输入您的特殊需求，例如：需要无障碍设施、有儿童同行、饮食禁忌等（可选）"
         :rows="3"
         show-count
         :maxlength="500"
@@ -234,11 +234,17 @@ const formState = reactive({
   travelers: 2,
   budget: 2000,
   preferences: [],
-  additionalRequirements: ''
+  additionalRequirements: undefined
 })
 
 const onFinish = async (values) => {
-  const result = await travelStore.generateTravelPlan(values)
+  // 清理空值，确保额外要求字段为空时不发送
+  const cleanedValues = {
+    ...values,
+    additionalRequirements: values.additionalRequirements || undefined
+  }
+
+  const result = await travelStore.generateTravelPlan(cleanedValues)
 
   if (result.success) {
     emit('plan-generated', result.data)

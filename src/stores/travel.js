@@ -20,8 +20,8 @@ export const useTravelStore = defineStore('travel', () => {
 
       if (response.ok) {
         const data = await response.json()
-        currentPlan.value = data
-        travelHistory.value.unshift(data)
+        currentPlan.value = data.travel_plan
+        travelHistory.value.unshift(data.travel_plan)
         return { success: true, data }
       } else {
         return { success: false, message: '生成旅行计划失败' }
